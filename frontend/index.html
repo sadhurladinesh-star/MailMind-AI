@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fc">
+<title>MailMind AI — Email to Action</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #17233b;
+  background: #f5f7fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, video, iframe {
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  max-width: 100%;
+  font: inherit;
+}
+
+.app {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.main, .content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.content {
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+.panel, .card, .hero, .inboxgrid, .layout2 {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rowtitle, .taskname, .snippet, .rowmeta {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.emailrow, .taskrow, .emailitem, .grow {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 1000px) {
+  .app {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .content {
+    padding: 25px 22px;
+  }
+
+  .topbar {
+    padding: 0 22px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layout2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 100;
+    left: -270px;
+    top: 0;
+    bottom: 0;
+    width: 252px;
+    max-width: 85vw;
+    transition: left .22s ease;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topbar {
+    width: 100%;
+    height: 64px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .mobilemenu {
+    display: inline-grid;
+  }
+
+  .content {
+    width: 100%;
+    padding: 18px 12px 35px;
+    overflow-x: hidden;
+  }
+
+  .pagehead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pagehead h1 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+
+  .cards {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .statcard {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .statlabel, .statfoot {
+    overflow-wrap: anywhere;
+  }
+
+  .inboxgrid, .layout2 {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  .panelhead {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .emailrow, .taskrow {
+    width: 100%;
+    min-width: 0;
+    gap: 9px;
+  }
+
+  .grow {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .rowtitle {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .rowmeta, .snippet {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .emailitem {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .tasktop {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .taskname {
+    min-width: 0;
+    flex: 1 1 150px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .taskcontrols {
+    flex-wrap: wrap;
+  }
+
+  .taskcontrols select {
+    max-width: 100%;
+  }
+
+  .hero {
+    padding: 19px;
+    overflow: hidden;
+  }
+
+  .hero p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .modal {
+    width: calc(100% - 24px);
+    max-width: 100%;
+  }
+
+  .toast {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+
+  .hideMobile {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagehead h1 {
+    font-size: 19px;
+  }
+
+  .content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">M</div><div><div class="brandname">MailMind <span>AI</span></div><div class="tag">Email to action</div></div></div>
+  <div><div class="navlabel">WORKSPACE</div><nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">▦</span>Overview</button>
+    <button data-view="inbox"><span class="ico">✉</span>Gmail Inbox</button>
+    <button data-view="analysis"><span class="ico">✧</span>AI Analysis</button>
+    <button data-view="tasks"><span class="ico">☑</span>My Tasks</button>
+  </nav></div>
+  <div><div class="navlabel">PREFERENCES</div><nav class="nav">
+    <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+  </nav></div>
+  <div class="sidebottom">MailMind AI<br><span style="color:#647797">Your inbox, thoughtfully organised.</span><br><br>Secure foreground sync · No background polling</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="iconbtn mobilemenu" id="menuBtn">☰</button><div class="crumb">Workspace <span style="padding:0 7px">/</span><b id="crumb">Overview</b></div></div>
+  <div class="topactions"><button class="iconbtn" id="themeBtn" title="Toggle theme">☾</button><div class="avatar">MM</div></div>
+</header>
+<div class="content">
+<section class="view active" id="view-dashboard">
+  <div class="pagehead"><div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1>Good to see you.</h1><div class="sub">Turn important emails into clear next steps.</div></div><button class="btn secondary" id="dashRefresh">↻ Refresh data</button></div>
+  <div class="panel hero"><h2>Your inbox, turned into action.</h2><p>Connect Gmail securely, bring important conversations into focus, and let Gemini help turn messages into manageable tasks. You stay in control at every step.</p><button class="btn" id="connectBtn">✉ Connect Gmail</button> <button class="btn secondary" id="heroRefresh">↻ Refresh inbox</button></div>
+  <div class="cards" style="margin-top:18px">
+    <div class="statcard"><div class="statrow"><span class="statlabel">Total tasks</span><span class="staticon">▤</span></div><div class="statnum" id="total">—</div><div class="statfoot">All captured actions</div></div>
+    <div class="statcard"><div class="statrow"><span class="statlabel">Pending</span><span class="staticon">◷</span></div><div class="statnum" id="pending">—</div><div class="statfoot">Waiting to be started</div></div>
+    <div class="statcard"><div class="statrow"><span class="statlabel">In progress</span><span class="staticon">↗</span></div><div class="statnum" id="inProgress">—</div><div class="statfoot">Currently underway</div></div>
+    <div class="statcard"><div class="statrow"><span class="statlabel">Completed</span><span class="staticon">✓</span></div><div class="statnum" id="completed">—</div><div class="statfoot">Successfully finished</div></div>
+  </div>
+  <div class="layout2">
+    <div class="panel"><div class="panelhead"><h2>Recent emails</h2><button class="btn secondary" id="goInbox">Open inbox →</button></div><div id="recentEmails" class="list"><div class="empty"><div class="emptyicon">✉</div>Connect Gmail and refresh to see your messages.</div></div></div>
+    <div class="panel"><div class="panelhead"><h2>Priority tasks</h2><button class="btn secondary" id="goTasks">View all →</button></div><div id="priorityTasks"><div class="empty"><div class="emptyicon">☑</div>Your approved tasks will appear here.</div></div></div>
+  </div>
+  <div class="statusline" style="margin:4px 3px"><span class="dot" id="gmailDot"></span><span id="gmailStatus">Checking Gmail connection…</span></div>
+</section>
+<section class="view" id="view-inbox">
+  <div class="pagehead"><div><div class="eyebrow">YOUR CONVERSATIONS</div><h1>Gmail Inbox</h1><div class="sub">Fetch messages when you choose. Nothing syncs in the background.</div></div><button class="btn primary" id="refreshInbox">↻ Refresh inbox</button></div>
+  <div class="inboxgrid">
+    <div class="panel"><div class="panelhead"><h2>Messages</h2><span class="panelhint" id="emailCount">Not refreshed</span></div><div id="emailList"><div class="empty"><div class="emptyicon">✉</div>Connect Gmail, then refresh your inbox.</div></div></div>
+    <div class="panel"><div class="panelhead"><h2>Message preview</h2><span class="pill" id="selectedPill">No selection</span></div><div id="emailPreview" class="empty"><div class="emptyicon">↖</div>Select an email to inspect and analyse it.</div><div id="previewActions" style="display:none"><button class="btn primary" id="analyseSelected">✧ Analyse with AI</button></div></div>
+  </div>
+</section>
+<section class="view" id="view-analysis">
+  <div class="pagehead"><div><div class="eyebrow">GEMINI INTELLIGENCE</div><h1>AI Analysis</h1><div class="sub">Understand the message, identify action items, and draft a thoughtful reply.</div></div></div>
+  <div class="panel"><div class="panelhead"><h2>Analysis result</h2><span class="pill" id="analysisPriority">Awaiting email</span></div><div id="analysisResult" class="analysisbox">Choose an email from your inbox and select “Analyse with AI”.</div><div id="suggestions" style="margin-top:13px"></div></div>
+  <div class="panel" id="replyPanel"><div class="panelhead"><h2>AI Suggested Reply</h2><span class="pill">GEMINI AI</span></div><div class="sub">Review and edit your response. MailMind never sends automatically.</div><label class="fieldlabel" for="replyText">YOUR REPLY</label><textarea id="replyText" placeholder="Your suggested reply will appear here after analysis…"></textarea><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary" id="copyReply">Copy reply</button><button class="btn secondary" id="regenerateReply">↻ Regenerate</button><button class="btn primary" id="sendReply">Send via Gmail</button></div><div class="panelhint" id="replyStatus" style="margin-top:10px;min-height:16px"></div></div>
+</section>
+<section class="view" id="view-tasks">
+  <div class="pagehead"><div><div class="eyebrow">YOUR ACTION LIST</div><h1>My Tasks</h1><div class="sub">Track the work extracted from your email conversations.</div></div><button class="btn secondary" id="reloadTasks">↻ Refresh tasks</button></div>
+  <div class="panel"><div class="panelhead"><h2>All tasks</h2><span class="panelhint" id="taskCount">Loading…</span></div><div id="taskList"><div class="empty">Loading your tasks…</div></div></div>
+</section>
+<section class="view" id="view-settings">
+  <div class="pagehead"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><div class="sub">Manage your connection and appearance.</div></div></div>
+  <div class="panel"><div class="panelhead"><h2>Gmail connection</h2><span class="statusline"><span class="dot" id="settingsDot"></span><span id="settingsStatus">Checking…</span></span></div><p class="sub">MailMind fetches emails only when you manually refresh the inbox. Disconnecting removes the local Gmail connection token according to your backend behaviour.</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:15px"><button class="btn primary" id="settingsConnect">Connect Gmail</button><button class="btn secondary" id="settingsDisconnect">Disconnect Gmail</button></div></div>
+  <div class="panel"><div class="panelhead"><h2>Appearance</h2></div><p class="sub">Choose the theme that feels right for your workspace.</p><button class="btn secondary" id="settingsTheme">Toggle light / dark mode</button></div>
+  <div class="panel"><div class="panelhead"><h2>Privacy by design</h2></div><p class="sub">Manual inbox refresh · User-reviewed AI suggestions · Explicit send confirmation · No automatic reply sending.</p></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modalback" id="confirmModal"><div class="modal"><h3>Confirm email send</h3><p id="confirmText">Are you sure you want to send this reply?</p><div class="modalactions"><button class="btn secondary" id="cancelSend">Cancel</button><button class="btn primary" id="confirmSend">Send email</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);let selectedEmail=null,latestAnalysis=null,emails=[];
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+function nav(view){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+view).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('crumb').textContent=({dashboard:'Overview',inbox:'Gmail Inbox',analysis:'AI Analysis',tasks:'My Tasks',settings:'Settings'})[view];$('sidebar').classList.remove('open')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));
+['goInbox'].forEach(id=>$(id).onclick=()=>nav('inbox'));$('goTasks').onclick=()=>nav('tasks');
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+function theme(){document.documentElement.classList.toggle('dark');localStorage.setItem('mailmind_theme',document.documentElement.classList.contains('dark')?'dark':'light');$('themeBtn').textContent=document.documentElement.classList.contains('dark')?'☀':'☾'}
+if(localStorage.getItem('mailmind_theme')==='dark')document.documentElement.classList.add('dark');
+$('themeBtn').textContent=document.documentElement.classList.contains('dark')?'☀':'☾';$('themeBtn').onclick=theme;$('settingsTheme').onclick=theme;
+async function api(url,opts={}){const r=await fetch(url,opts);let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.detail||d.message||('Request failed ('+r.status+')'));return d}
+async function loadStatus(){try{const d=await api('/api/status');const connected=!!d.gmail_connected;['gmailDot','settingsDot'].forEach(id=>$(id).classList.toggle('on',connected));$('gmailStatus').textContent=connected?'Gmail connection detected':'Gmail not connected';$('settingsStatus').textContent=connected?'Connected':'Not connected';$('connectBtn').style.display=connected?'none':'inline-flex';$('settingsConnect').style.display=connected?'none':'inline-flex'}catch(e){$('gmailStatus').textContent='Backend unavailable: '+e.message;$('settingsStatus').textContent='Unable to check connection'}}
+function connect(){location.href='/api/gmail/connect'}$('connectBtn').onclick=connect;$('settingsConnect').onclick=connect;
+async function disconnect(){if(!confirm('Disconnect Gmail from MailMind?'))return;try{await api('/api/gmail/disconnect',{method:'POST'});emails=[];selectedEmail=null;$('emailList').innerHTML='<div class="empty">Gmail disconnected.</div>';$('recentEmails').innerHTML='<div class="empty">Gmail disconnected.</div>';$('emailPreview').textContent='No email selected.';await loadStatus();toast('Gmail disconnected')}catch(e){toast(e.message)}}$('settingsDisconnect').onclick=disconnect;
+function renderEmailCard(m,compact=false){const el=document.createElement('div');el.className=compact?'emailrow':'emailitem';if(!compact&&selectedEmail?.id===m.id)el.classList.add('selected');const icon=document.createElement('div');icon.className='mailicon';icon.textContent='✉';const grow=document.createElement('div');grow.className='grow';const title=document.createElement('div');title.className='rowtitle';title.textContent=m.subject||'(No subject)';const meta=document.createElement('div');meta.className='rowmeta';meta.textContent=(m.from||'Unknown sender')+' · '+(m.date||'');const snip=document.createElement('div');snip.className='snippet';snip.textContent=m.snippet||'';grow.append(title,meta,snip);el.append(icon,grow);el.onclick=()=>selectEmail(m);return el}
+function selectEmail(m){selectedEmail=m;document.querySelectorAll('.emailitem').forEach(el=>el.classList.remove('selected'));const p=$('emailPreview');p.className='';p.innerHTML='';const h=document.createElement('div');h.className='rowtitle';h.textContent=m.subject||'(No subject)';const meta=document.createElement('div');meta.className='rowmeta';meta.textContent=(m.from||'')+' · '+(m.date||'');const sn=document.createElement('p');sn.className='snippet';sn.style.whiteSpace='pre-wrap';sn.textContent=m.snippet||'No preview available.';p.append(h,meta,sn);$('selectedPill').textContent='Selected';$('previewActions').style.display='block';renderInbox()}
+function renderInbox(){$('emailList').replaceChildren();if(!emails.length){$('emailList').innerHTML='<div class="empty">No messages loaded. Refresh your inbox.</div>';return}emails.forEach(m=>$('emailList').append(renderEmailCard(m)))}
+async function refreshInbox(){ $('emailList').innerHTML='<div class="empty">Fetching messages from Gmail…</div>';try{const d=await api('/api/gmail/messages?max_results=20');emails=d.messages||[];$('emailCount').textContent=emails.length+' messages';renderInbox();$('recentEmails').replaceChildren();if(!emails.length)$('recentEmails').innerHTML='<div class="empty">No messages found.</div>';emails.slice(0,4).forEach(m=>$('recentEmails').append(renderEmailCard(m,true)));toast('Inbox refreshed');}catch(e){$('emailList').textContent=e.message;$('recentEmails').textContent=e.message;toast(e.message)}}
+$('refreshInbox').onclick=refreshInbox;$('heroRefresh').onclick=refreshInbox;$('dashRefresh').onclick=async()=>{await loadStatus();await loadTasks();toast('Dashboard refreshed')};
+$('analyseSelected').onclick=()=>selectedEmail&&analyse(selectedEmail);
+async function analyse(m){selectedEmail=m;nav('analysis');$('analysisResult').textContent='Gemini is analysing this email…';$('suggestions').replaceChildren();$('replyText').value='';$('replyStatus').textContent='';latestAnalysis=null;try{const d=await api('/api/ai/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:m.subject||'',sender:m.from||'',body:m.snippet||'',email_id:m.id||''})});latestAnalysis=d;$('analysisResult').textContent=d.analysis||d.summary||'Analysis completed.';$('analysisPriority').textContent='Priority: '+(d.overall_priority||'Not specified');$('replyText').value=d.suggested_reply||'';const items=Array.isArray(d.action_items)?d.action_items:[];if(!items.length){$('suggestions').innerHTML='<div class="empty">No action items suggested for this email.</div>';return}const head=document.createElement('div');head.className='panelhead';head.style.marginTop='18px';head.innerHTML='<h2>Suggested tasks · Review before saving</h2>'; $('suggestions').append(head);items.forEach(item=>{const card=document.createElement('div');card.className='taskitem';const top=document.createElement('div');top.className='tasktop';const name=document.createElement('div');name.className='taskname';name.textContent=item.task||'Untitled task';const pill=document.createElement('span');pill.className='pill '+((item.priority||'').toLowerCase()==='high'?'red':'amber');pill.textContent=item.priority||'Medium';top.append(name,pill);const meta=document.createElement('div');meta.className='taskmeta';meta.textContent='Deadline: '+(item.deadline||'Not specified');const actions=document.createElement('div');actions.className='taskcontrols';const approve=document.createElement('button');approve.className='btn primary';approve.textContent='Approve task';approve.onclick=()=>approveTask(item,m.id,approve);const reject=document.createElement('button');reject.className='btn secondary';reject.textContent='Reject';reject.onclick=()=>{card.remove()};actions.append(approve,reject);card.append(top,meta,actions);$('suggestions').append(card)})}catch(e){$('analysisResult').textContent='Analysis failed: '+e.message;toast(e.message)}}
+async function approveTask(item,emailId,button){button.disabled=true;button.textContent='Saving…';try{const d=await api('/api/tasks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:item.task||'Untitled task',deadline:item.deadline||'Not specified',priority:item.priority||'Medium',source_email_id:emailId||''})});button.textContent=d.created?'Approved ✓':'Already added';toast(d.created?'Task saved':'Duplicate task detected');await loadTasks()}catch(e){button.disabled=false;button.textContent='Try again';toast(e.message)}}
+async function loadTasks(){try{const d=await api('/api/tasks');const tasks=d.tasks||[];$('taskCount').textContent=tasks.length+' tasks';$('taskList').replaceChildren();$('priorityTasks').replaceChildren();if(!tasks.length){$('taskList').innerHTML='<div class="empty">No approved tasks yet. Analyse an email to create your first task.</div>';$('priorityTasks').innerHTML='<div class="empty">No tasks yet.</div>'}tasks.forEach(t=>{const item=document.createElement('div');item.className='taskitem';const top=document.createElement('div');top.className='tasktop';const title=document.createElement('div');title.className='taskname';title.textContent=t.title;const pill=document.createElement('span');pill.className='pill '+(t.status==='Completed'?'green':t.priority==='High'?'red':'amber');pill.textContent=t.status||'Pending';top.append(title,pill);const meta=document.createElement('div');meta.className='taskmeta';meta.textContent='Deadline: '+(t.deadline||'Not specified')+' · Priority: '+(t.priority||'Medium');const controls=document.createElement('div');controls.className='taskcontrols';const sel=document.createElement('select');['Pending','In Progress','Completed'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=t.status||'Pending';sel.onchange=async()=>{sel.disabled=true;try{await api('/api/tasks/'+t.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:sel.value})});toast('Task status updated');await loadTasks()}catch(e){toast(e.message);sel.disabled=false}};controls.append(sel);item.append(top,meta,controls);$('taskList').append(item)});tasks.slice(0,5).forEach(t=>{const item=document.createElement('div');item.className='taskitem';item.innerHTML='<div class="tasktop"><div class="taskname"></div><span class="pill"></span></div><div class="taskmeta"></div>';item.querySelector('.taskname').textContent=t.title;item.querySelector('.pill').textContent=t.status||'Pending';item.querySelector('.taskmeta').textContent=(t.priority||'Medium')+' priority · '+(t.deadline||'No deadline');$('priorityTasks').append(item)});const counts={total:tasks.length,pending:tasks.filter(t=>t.status==='Pending').length,inProgress:tasks.filter(t=>t.status==='In Progress').length,completed:tasks.filter(t=>t.status==='Completed').length};$('total').textContent=counts.total;$('pending').textContent=counts.pending;$('inProgress').textContent=counts.inProgress;$('completed').textContent=counts.completed}catch(e){$('taskList').textContent=e.message;toast('Could not load tasks: '+e.message)}}
+$('reloadTasks').onclick=loadTasks;
+$('copyReply').onclick=async()=>{const v=$('replyText').value;if(!v.trim()){toast('No reply to copy');return}try{await navigator.clipboard.writeText(v);$('replyStatus').textContent='Reply copied to clipboard.'}catch{$('replyText').select();toast('Select and copy the reply manually')}};
+$('regenerateReply').onclick=async()=>{if(!selectedEmail){toast('Analyse an email first');return}const b=$('regenerateReply');b.disabled=true;b.textContent='Generating…';try{const d=await api('/api/ai/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:selectedEmail.subject||'',sender:selectedEmail.from||'',body:selectedEmail.snippet||'',email_id:selectedEmail.id||''})});latestAnalysis=d;if(!d.suggested_reply)throw new Error('No new suggested reply returned');$('replyText').value=d.suggested_reply;$('replyStatus').textContent='A new reply has been generated.'}catch(e){$('replyStatus').textContent=e.message}finally{b.disabled=false;b.textContent='↻ Regenerate'}};
+let pendingSend=null;$('sendReply').onclick=()=>{if(!selectedEmail){toast('Analyse an email first');return}const body=$('replyText').value.trim();if(!body){toast('Write a reply first');return}const raw=selectedEmail.from||'';const match=raw.match(/<([^>]+)>/);const to=match?match[1]:raw.trim();if(!to.includes('@')){toast('Could not identify sender email');return}pendingSend={to,body,email_id:selectedEmail.id,subject:(selectedEmail.subject||'').startsWith('Re:')?selectedEmail.subject:'Re: '+(selectedEmail.subject||'')};$('confirmText').textContent='Send your reviewed reply to '+to+'? This action will send an actual email.';$('confirmModal').classList.add('show')};
+$('cancelSend').onclick=()=>$('confirmModal').classList.remove('show');$('confirmSend').onclick=async()=>{if(!pendingSend)return;const b=$('confirmSend');b.disabled=true;b.textContent='Sending…';try{await api('/api/gmail/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pendingSend)});$('confirmModal').classList.remove('show');$('replyStatus').textContent='Email sent successfully.';toast('Reply sent successfully')}catch(e){toast(e.message)}finally{b.disabled=false;b.textContent='Send email';pendingSend=null}};
+$('settingsConnect').onclick=connect;$('settingsDisconnect').onclick=disconnect;
+(async()=>{await loadStatus();await loadTasks()})();
+</script>
+</body>
+</html>

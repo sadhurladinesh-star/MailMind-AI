@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+backend/client_secret.json
+backend/client_secret.json.json
+backend/token.json
+backend/mailmind.dbmailmind.env.txt
+*.db
+*.sqlite
+*.sqlite3
+*.env
+!.env.example
+backend/token.json
+backend/client_secret*.json
+mailmind.env.txt
